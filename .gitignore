@@ -3,6 +3,7 @@ build/
 dist/
 coverage/
 .gmp_cache/
+.vercel/
 *.zip
 .DS_Store
 *.log

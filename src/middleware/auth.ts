@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from 'express';
 import { eq } from 'drizzle-orm';
 import { db } from '../db/index.ts';
 import { users } from '../db/schema.ts';
-import { adminAuth } from '../lib/firebase-admin.ts';
 import { parseCookieHeader, verifySessionToken } from '../lib/auth-utils.ts';
 
 export interface DbUser {
@@ -134,6 +133,7 @@ export async function resolveAuthUser(req: AuthRequest): Promise<void> {
 
       // 2) Try Firebase ID Token
       try {
+        const { adminAuth } = await import('../lib/firebase-admin.ts');
         const decoded = await adminAuth.verifyIdToken(token);
         if (decoded.email) {
           req.dbUser = await upsertGoogleUser(
